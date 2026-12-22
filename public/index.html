@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <title>Stranger Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Top bar -->
+    <header>
+      <div>
+        <h1>Stranger Chat</h1>
+        <p class="online"><span class="dot"></span> <span id="online">0</span> online</p>
+      </div>
+      <div class="actions">
+        <button id="muteBtn" class="ghost" type="button" aria-pressed="false">🔔 Sound</button>
+        <button id="reportBtn" class="ghost danger" type="button" disabled>Report &amp; Block</button>
+      </div>
+    </header>
+
+    <!-- Messages appear here -->
+    <main id="messages" role="log" aria-live="polite"></main>
+
+    <div id="typing" class="typing" hidden>Stranger is typing<span>...</span></div>
+
+    <!-- Message box -->
+    <form id="form" autocomplete="off">
+      <button id="nextBtn" class="secondary" type="button">New Chat</button>
+      <input id="input" type="text" maxlength="500" placeholder="Type a message" aria-label="Message" enterkeyhint="send" disabled>
+      <button id="sendBtn" type="submit" disabled>Send</button>
+    </form>
+
+    <footer>
+      <button class="link" type="button" data-open="terms">Terms of Service</button>
+      <button class="link" type="button" data-open="privacy">Privacy Policy</button>
+    </footer>
+  </div>
+
+  <!-- 18+ disclaimer -->
+  <dialog id="ageModal">
+    <h2>Before you start</h2>
+    <ul>
+      <li>You must be <strong>18 or older</strong>.</li>
+      <li>No harassment, hate, threats, sexual content involving minors, spam or illegal activity.</li>
+      <li>Strangers are not verified. Never share personal details.</li>
+    </ul>
+    <p>Read the
+      <button class="link" type="button" data-open="terms">Terms</button> and
+      <button class="link" type="button" data-open="privacy">Privacy Policy</button>.</p>
+    <button id="agreeBtn" type="button">I am 18+ and agree to the rules</button>
+    <button id="declineBtn" class="secondary" type="button">Leave</button>
+  </dialog>
+
+  <!-- Terms: a starting template. Edit it and have it checked for your country. -->
+  <dialog id="terms">
+    <h2>Terms of Service</h2>
+    <p>This service is for adults aged 18 or older. You are responsible for what you send.</p>
+    <p>You may not harass, threaten, scam, spam, share illegal content, or involve or sexualise minors.</p>
+    <p>We may block access at any time. The service is provided "as is", without warranties.</p>
+    <p>Contact: <strong>[your contact email]</strong></p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <!-- Privacy: keep this accurate if you change the server or hosting. -->
+  <dialog id="privacy">
+    <h2>Privacy Policy</h2>
+    <p>No account is needed. The app does not save chat messages to a database or log file. Messages pass through server memory to your partner and are not kept.</p>
+    <p>Your IP address is held in memory to limit abuse. If you are reported, it may be kept for up to about 24 hours to enforce a ban. A server restart clears it.</p>
+    <p>Your browser keeps your sound setting, your age confirmation and a random tab ID.</p>
+    <p>Hosting providers may keep their own connection logs. Your chat partner can copy or screenshot anything you send.</p>
+    <p>Contact: <strong>[your contact email]</strong></p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
