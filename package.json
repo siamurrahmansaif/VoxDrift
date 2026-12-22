@@ -1,0 +1,15 @@
+{
+  "name": "anon-chat",
+  "version": "1.0.0",
+  "description": "Anonymous random text chat with no database",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=18.11" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
